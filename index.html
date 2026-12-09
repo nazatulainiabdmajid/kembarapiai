@@ -4,560 +4,507 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kembara Taman Negara Johor Tanjung Piai Bersama Cikong</title>
-  
-  <!-- Tailwind CSS & FontAwesome CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="KembARaPiai: aplikasi AR percuma untuk 6 misi kembara di Taman Negara Johor Tanjung Piai bersama Cikong.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            paper: '#FAF8F5',
+            ink: '#16181D',
+            muted: '#5B6169',
+            line: '#E7E3DD',
+            mangrove: { 50: '#EEF5F2', 100: '#DCEBE5', 200: '#B9D7CB', 500: '#1F7A62', 600: '#16664F', 700: '#0F5240', 800: '#0B3F31' },
+            sand: '#F3EDE4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <script>
+    // ==== TETAPAN: tampal pautan Google Play di sini bila aplikasi sudah live ====
+    window.PLAY_URL = '';
+    // ============================================================================
+    function fb(img, label, w, h) {
+      img.onerror = null;
+      img.src = 'https://placehold.co/' + (w || 300) + 'x' + (h || 600) + '/EEF5F2/0F5240?text=' + encodeURIComponent(label);
+    }
+  </script>
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    
-    /* Hide scrollbar for Chrome, Safari and Opera */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    /* Hide scrollbar for IE, Edge and Firefox */
-    .no-scrollbar {
-      -ms-overflow-style: none;  /* IE and Edge */
-      scrollbar-width: none;  /* Firefox */
-    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    [hidden] { display: none !important; }
+    .phone { position: relative; background: #16181D; border-radius: 2.4rem; padding: 26px 8px 8px; box-shadow: 0 30px 60px -20px rgba(15,82,64,.35), 0 10px 20px -10px rgba(0,0,0,.25); }
+    .phone::before { content: ''; position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 28%; height: 9px; background: #2C2F36; border-radius: 999px; }
+    .phone > .screen { border-radius: 0.6rem 0.6rem 1.9rem 1.9rem; overflow: hidden; background: #EEF5F2; aspect-ratio: 9 / 19.5; }
+    .phone > .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    .tab[aria-selected="true"] { background: #0F5240; color: #fff; border-color: #0F5240; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+<body class="bg-paper text-ink antialiased">
 
-  <!-- PLAY STORE HEADER NAV -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 px-4 py-3 shadow-sm">
-    <div class="max-w-2xl mx-auto flex items-center justify-between">
-      
-      <!-- BUTANG KEMBALI KE ATAS (SCROLL TO TOP) -->
-      <a href="#" class="flex items-center gap-3 text-slate-600 hover:text-emerald-600 transition group" title="Kembali ke atas laman">
-        <i class="fa-solid fa-arrow-left text-lg group-hover:-translate-x-1 transition-transform"></i>
-        <span class="font-bold text-slate-800 text-sm sm:text-base tracking-tight group-hover:text-emerald-600">App Details</span>
+  <a href="#mula" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-white px-3 py-2 rounded-lg">Langkau ke kandungan</a>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 bg-paper/85 backdrop-blur border-b border-line">
+    <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5" title="Ke atas">
+        <span class="w-9 h-9 rounded-xl bg-mangrove-700 flex items-center justify-center overflow-hidden">
+          <img src="avatar-cikong.png" alt="" class="w-8 h-8 object-contain" onerror="fb(this,'K',36,36)">
+        </span>
+        <span class="font-bold text-lg tracking-tight">KembARaPiai</span>
       </a>
-
-      <div class="flex items-center gap-4 text-slate-600">
-        <a href="#survey" class="hover:text-emerald-600 text-sm font-semibold flex items-center gap-1">
-          <i class="fa-solid fa-clipboard-list text-emerald-600"></i> Kaji Selidik
-        </a>
+      <div class="hidden md:flex items-center gap-7 text-[15px] font-medium text-ink/80">
+        <a href="#mula" class="hover:text-mangrove-700">Cara Mula</a>
+        <a href="#misi" class="hover:text-mangrove-700">6 Misi</a>
+        <a href="#popup" class="hover:text-mangrove-700">Pokok Pop-Up</a>
+        <a href="#soalan" class="hover:text-mangrove-700">Bantuan</a>
       </div>
-    </div>
+      <a href="#muat-turun" class="bg-mangrove-700 hover:bg-mangrove-800 text-white text-sm font-semibold px-4 py-2.5 rounded-full flex items-center gap-2 transition">
+        Dapatkan App <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </nav>
   </header>
 
-  <!-- MAIN PLAY STORE CONTAINER -->
-  <main class="max-w-2xl mx-auto px-4 py-6 flex-grow w-full space-y-6">
+  <main>
 
-    <!-- APP HEADER SECTION (PLAY STORE STYLE) -->
-    <div class="flex items-start gap-4">
-      <!-- CIKONG / APP ICON SLOT -->
-      <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl bg-emerald-700/10 border border-emerald-500/20 p-1.5 shadow-md relative overflow-hidden flex items-center justify-center">
-        <!-- TUKAR GAMBAR CIKONG DI SINI: avatar-cikong.png -->
-        <img src="avatar-cikong.png" alt="Cikong Avatar" class="w-full h-full object-contain rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/120?text=Avatar+Cikong';">
-      </div>
-
-      <!-- TITLE & META -->
-      <div class="space-y-1.5 flex-grow">
-        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
-          KembARaPiai<sup>™</sup>: Kembara Taman Negara Johor Tanjung Piai Bersama Cikong
-        </h1>
-        <p class="text-xs sm:text-sm font-bold text-emerald-700 flex items-center gap-1">
-          <span>KembARaPiai<sup>™</sup> Team</span>
-          <i class="fa-solid fa-circle-check text-[10px] text-emerald-600"></i>
-        </p>
-        <p class="text-[11px] text-slate-500">Pendidikan • Eko-Pelancongan • AR Interaktif</p>
-
-        <!-- META MAKLUMAT BAHARU -->
-        <div class="flex items-center gap-2.5 pt-1 text-slate-600 text-xs flex-wrap">
-          <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-[10px]">
-            <i class="fa-solid fa-vr-cardboard mr-1"></i> 6 Misi AR
+    <!-- HERO -->
+    <section id="muat-turun" class="relative overflow-hidden scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <span class="inline-flex items-center gap-2 bg-mangrove-50 text-mangrove-700 text-sm font-semibold px-3 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-mangrove-500"></span> Percuma · Untuk pelajar &amp; keluarga
           </span>
-          <span class="text-slate-300">|</span>
-          <span class="text-[11px] text-slate-600 font-semibold">
-            <i class="fa-brands fa-android text-emerald-600 mr-1"></i> Android &amp; iOS
-          </span>
-          <span class="text-slate-300">|</span>
-          <span class="text-[11px] text-slate-500 font-medium">
-            <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i> Tanjung Piai
-          </span>
-        </div>
-      </div>
-    </div>
+          <h1 class="text-[2.6rem] leading-[1.05] sm:text-6xl font-extrabold tracking-tight">
+            Paya bakau yang <span class="text-mangrove-600">hidup</span> di telefon anda.
+          </h1>
+          <p class="text-lg text-muted leading-relaxed max-w-md">
+            Halakan kamera, dan pokok serta haiwan 3D muncul depan mata! Terokai Taman Negara Johor Tanjung Piai bersama Cikong dalam 6 misi AR.
+          </p>
 
-    <!-- INSTALL BUTTONS (ANDROID & iOS) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <!-- BUTTON ANDROID -->
-      <a href="https://drive.google.com/file/d/1XVlNIk1vu1PFL9ZYUh78E4cDwp_d81Wf/view?usp=sharing" target="_blank" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-xl text-center text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
-        <i class="fa-brands fa-android text-base"></i> Install (Android .APK)
-      </a>
-
-      <!-- BUTTON iOS TESTFLIGHT -->
-      <a href="https://testflight.apple.com/join/DKSYmqKk" target="_blank" class="py-3 px-4 bg-slate-900 hover:bg-slate-800 active:bg-black text-white font-bold rounded-xl text-center text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
-        <i class="fa-brands fa-apple text-base"></i> Install (iOS TestFlight)
-      </a>
-    </div>
-
-    <!-- STATUS PERANTI & KEBENARAN -->
-    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 space-y-3 shadow-sm">
-      
-      <!-- STATUS & ARAHAN iOS TESTFLIGHT -->
-      <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2 text-xs text-slate-700">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">🍎</span>
-            <div>
-              <h2 class="font-bold text-slate-800 text-xs">Versi iOS (iPhone / iPad)</h2>
-              <p class="text-[10px] text-slate-500">Ujian Beta Menerusi Apple TestFlight</p>
-            </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="https://testflight.apple.com/join/DKSYmqKk" target="_blank" rel="noopener" class="bg-ink hover:bg-black text-white rounded-2xl px-5 py-3 flex items-center gap-3 transition">
+              <i class="fa-brands fa-apple text-2xl"></i>
+              <span class="leading-tight"><span class="block text-xs text-white/70">Muat turun untuk</span><span class="font-semibold text-base">iPhone &amp; iPad</span></span>
+            </a>
+            <a data-play href="#android" class="play-btn bg-white border border-line hover:border-mangrove-500 rounded-2xl px-5 py-3 flex items-center gap-3 transition">
+              <i class="fa-brands fa-google-play text-xl text-mangrove-700"></i>
+              <span class="leading-tight"><span class="play-sub block text-xs text-muted">Akan datang di</span><span class="font-semibold text-base">Google Play</span></span>
+              <span class="play-soon ml-auto sm:ml-2 text-[11px] font-bold uppercase tracking-wide bg-sand text-ink/70 px-2 py-1 rounded-full">Segera</span>
+            </a>
           </div>
-          <a href="https://testflight.apple.com/join/DKSYmqKk" target="_blank" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold rounded-lg shadow-sm transition flex items-center gap-1">
-            <i class="fa-brands fa-apple"></i> Sertai TestFlight
-          </a>
+          <p class="text-sm text-muted -mt-3"><i class="fa-brands fa-apple mr-1"></i> iPhone: pasang app percuma <strong class="text-ink">TestFlight</strong> dahulu, kemudian tekan butang di atas.</p>
+
+          <div id="playNote" hidden role="status" class="bg-sand rounded-2xl p-4 text-[15px] flex gap-3">
+            <i class="fa-brands fa-android text-mangrove-700 text-xl mt-0.5"></i>
+            <p><strong>Guna telefon Android?</strong> KembARaPiai belum ada di Google Play, tetapi akan tiba tidak lama lagi. Sementara itu, tanya guru atau ibu bapa yang guna iPhone, atau mulakan dengan <a href="#popup" class="font-semibold text-mangrove-700 underline underline-offset-2">membuat pokok pop-up</a>.</p>
+          </div>
+
+          <p class="text-sm text-muted flex items-start gap-2 max-w-md">
+            <i class="fa-solid fa-circle-info text-mangrove-500 mt-0.5"></i>
+            <span>Sebelum mula, isi <a href="https://forms.gle/fXdouxyjt128atmh8" target="_blank" rel="noopener" class="font-semibold text-mangrove-700 underline underline-offset-2">Borang PRA</a> (lebih kurang 3 minit). Ia membantu kajian UKM &amp; PTNJ.</span>
+          </p>
         </div>
 
-        <!-- ARAHAN LANGKAH TESTFLIGHT -->
-        <div class="bg-white p-2.5 rounded-lg border border-slate-200 text-[10px] space-y-1">
-          <p class="font-bold text-slate-800"><i class="fa-solid fa-circle-info text-blue-600 mr-1"></i> Cara Pasang di iPhone / iPad:</p>
-          <ol class="list-decimal list-inside text-slate-600 space-y-0.5 pl-1">
-            <li>Muat turun aplikasi <strong class="text-slate-800">TestFlight</strong> daripada App Store (jika belum ada).</li>
-            <li>Klik pautan / butang <strong class="text-slate-800">Sertai TestFlight</strong> di atas untuk memasang KembARaPiai.</li>
+        <!-- Phones -->
+        <div class="relative h-[460px] sm:h-[540px]">
+          <div class="absolute right-[-60px] top-6 w-[420px] h-[420px] sm:w-[520px] sm:h-[520px] rounded-full bg-mangrove-50" aria-hidden="true"></div>
+          <div class="phone absolute left-[2%] sm:left-[6%] top-14 w-[46%] max-w-[230px] -rotate-3">
+            <div class="screen"><img src="intro3-peta-misi.jpg" alt="Skrin peta 6 misi dalam aplikasi" onerror="fb(this,'Peta 6 Misi')"></div>
+          </div>
+          <div class="phone absolute right-[4%] sm:right-[6%] top-0 w-[52%] max-w-[260px]">
+            <div class="screen"><img src="misi1-bakau-minyak.jpg" alt="Skrin AR Misi 1 Bakau Minyak" onerror="fb(this,'Misi 1 AR')"></div>
+          </div>
+          <!-- chips -->
+          <div class="absolute right-0 sm:-right-2 top-[38%] bg-white rounded-2xl shadow-lg border border-line px-3 py-2 flex items-center gap-2 max-w-[220px]">
+            <img src="avatar-cikong2.png" alt="" class="w-9 h-9 rounded-full object-cover object-top bg-mangrove-50 shrink-0" onerror="fb(this,'C',36,36)">
+            <p class="text-xs leading-snug"><span class="font-semibold block">Cikong</span>Jom imbas akar jangkang ni!</p>
+          </div>
+          <div class="absolute left-0 sm:left-2 bottom-10 bg-ink text-white rounded-full shadow-lg px-3.5 py-2 text-xs font-semibold flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-mangrove-200"></i> Hujung selatan Asia
+          </div>
+        </div>
+      </div>
+
+      <!-- Partners -->
+      <div class="border-y border-line bg-white">
+        <div class="max-w-6xl mx-auto px-5 py-6 flex flex-col md:flex-row items-center gap-5 md:gap-10">
+          <p class="text-sm text-muted font-medium shrink-0">Dibangunkan bersama</p>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-10 gap-y-4">
+            <img src="logo-ukm.png" alt="Universiti Kebangsaan Malaysia" class="h-10 object-contain" onerror="fb(this,'UKM',120,40)">
+            <img src="logo-ptnj.png" alt="Perbadanan Taman Negara Johor" class="h-10 object-contain" onerror="fb(this,'PTNJ',120,40)">
+            <img src="logo-cait.png" alt="CAIT" class="h-9 object-contain" onerror="fb(this,'CAIT',100,36)">
+            <img src="logo-myxlab.png" alt="MyXLab" class="h-9 object-contain" onerror="fb(this,'MyXLab',100,36)">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARA MULA -->
+    <section id="mula" class="bg-mangrove-50 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-14 items-center">
+        <div class="space-y-6">
+          <p class="text-mangrove-700 font-semibold text-sm flex items-center gap-2"><i class="fa-solid fa-route"></i> Cara mula</p>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">Empat langkah,<br>satu kembara.</h2>
+          <p class="text-lg text-muted max-w-md">Ikut turutan ini, sama ada anda di Tanjung Piai atau di kelas.</p>
+
+          <ol class="divide-y divide-mangrove-200 border-t border-mangrove-200">
+            <li class="flex gap-4 py-5">
+              <span class="w-10 h-10 shrink-0 rounded-full bg-mangrove-700 text-white font-bold flex items-center justify-center">1</span>
+              <div class="space-y-1.5">
+                <h3 class="font-bold text-lg">Isi Borang PRA</h3>
+                <p class="text-muted">Jawab beberapa soalan ringkas sebelum bermula.</p>
+                <a href="https://forms.gle/fXdouxyjt128atmh8" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-mangrove-700 font-semibold hover:underline">Buka Borang PRA <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
+              </div>
+            </li>
+            <li class="flex gap-4 py-5">
+              <span class="w-10 h-10 shrink-0 rounded-full bg-mangrove-700 text-white font-bold flex items-center justify-center">2</span>
+              <div class="space-y-1.5">
+                <h3 class="font-bold text-lg">Pasang aplikasi</h3>
+                <p class="text-muted">iPhone melalui TestFlight. Android di Google Play (akan datang).</p>
+              </div>
+            </li>
+            <li class="flex gap-4 py-5">
+              <span class="w-10 h-10 shrink-0 rounded-full bg-mangrove-700 text-white font-bold flex items-center justify-center">3</span>
+              <div class="space-y-1.5">
+                <h3 class="font-bold text-lg">Benarkan Kamera &amp; Lokasi, kemudian kembara!</h3>
+                <p class="text-muted">Kamera untuk AR, lokasi (GPS) untuk Misi Jeti 3 Negara. Tekan <strong class="text-ink">Benarkan</strong> bila ditanya.</p>
+              </div>
+            </li>
+            <li class="flex gap-4 py-5">
+              <span class="w-10 h-10 shrink-0 rounded-full bg-mangrove-700 text-white font-bold flex items-center justify-center">4</span>
+              <div class="space-y-1.5">
+                <h3 class="font-bold text-lg">Isi Borang PASCA</h3>
+                <p class="text-muted">Selepas selesai 6 misi, beritahu kami pengalaman anda.</p>
+                <a href="https://forms.gle/xVWYBEA2Zswp87BDA" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-mangrove-700 font-semibold hover:underline">Buka Borang PASCA <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
+              </div>
+            </li>
           </ol>
         </div>
-      </div>
 
-      <!-- RINGKASAN KEPERLUAN UTAMA -->
-      <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200/50 space-y-1.5 text-xs text-slate-700">
-        <p class="font-bold text-slate-800 flex items-center gap-1.5">
-          <span>📱</span> Keperluan Utama Aplikasi:
-        </p>
-        <p class="text-[11px] text-slate-600 leading-relaxed">
-          Sila benarkan akses <strong class="text-emerald-800">Kamera</strong> (untuk AR) dan <strong class="text-emerald-800">GPS / Lokasi</strong> (untuk Misi Jeti 3 Negara) semasa membuka aplikasi.
-        </p>
-      </div>
-
-      <!-- BUTANG LIPATAN (DETAILS) UNTUK BANTUAN TEKNIKAL ANDROID -->
-      <details class="group bg-slate-50 rounded-xl border border-slate-200/80 overflow-hidden text-xs">
-        <summary class="p-3 font-bold text-slate-700 cursor-pointer flex items-center justify-between hover:bg-slate-100 transition">
-          <span class="flex items-center gap-1.5 text-[11px]">
-            <i class="fa-solid fa-circle-question text-emerald-600"></i> Ada Isu atau Skrin Hitam (Android)?
-          </span>
-          <i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
-        </summary>
-        
-        <div class="p-3 border-t border-slate-200/80 space-y-2.5 bg-white text-[11px]">
-          
-          <!-- PANDUAN TETAPAN PERMISSION -->
-          <div class="space-y-1 text-slate-600">
-            <p class="font-bold text-slate-800"><i class="fa-solid fa-gear text-emerald-600 mr-1"></i> Cara On-kan Kamera &amp; GPS:</p>
-            <ol class="list-decimal list-inside space-y-0.5 text-slate-500 pl-1">
-              <li>Buka <strong>Tetapan (Settings) HP</strong> &rarr; <strong>Aplikasi (Apps)</strong> &rarr; Pilih <strong>KembARaPiai</strong>.</li>
-              <li>Tekan <strong>Kebenaran (Permissions)</strong> &rarr; Benarkan <strong>Kamera</strong> &amp; <strong>Lokasi</strong>.</li>
-              <li>Pastikan ikon <strong>GPS / Lokasi</strong> di bar atas telefon dihidupkan.</li>
-            </ol>
+        <div class="relative h-[520px] hidden md:block">
+          <div class="phone absolute left-[8%] top-0 w-[225px] -rotate-2">
+            <div class="screen"><img src="intro1-utama.jpg" alt="Laman utama aplikasi" loading="lazy" onerror="fb(this,'Laman Utama')"></div>
           </div>
-
-          <!-- NOTIS ARCORE & MODEL SOKONGAN -->
-          <div class="p-2 bg-slate-50 rounded-lg border border-slate-100 space-y-1 text-[10px]">
-            <p class="font-bold text-slate-700"><i class="fa-solid fa-mobile-screen mr-1"></i> Syarat Sistem Android:</p>
-            <ul class="list-disc list-inside text-slate-500 space-y-0.5">
-              <li>Memerlukan Android 8.0 (Oreo) ke atas &amp; sokongan Google ARCore.</li>
-              <li>Model entry-level (seperti Samsung A01/A02, Redmi 9A/10A) atau peranti Huawei tanpa Google Services mungkin tidak menyokong fungsi AR.</li>
-            </ul>
+          <div class="phone absolute right-[6%] top-14 w-[200px]">
+            <div class="screen"><img src="intro2-lokasi.jpg" alt="Peta lokasi Tanjung Piai" loading="lazy" onerror="fb(this,'Peta Lokasi')"></div>
           </div>
-
-        </div>
-      </details>
-
-    </div>
-
-    <!-- HORIZONTAL CAROUSEL: SCREENSHOTS & VIDEO DEMO -->
-    <div class="space-y-2">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-bold text-slate-800">
-          <span>Pratonton Media &amp; Misi AR</span>
-        </h2>
-        <!-- BUTANG NAVIGASI SKROL (UNTUK DESKTOP & MOUSE) -->
-        <div class="flex items-center gap-1.5">
-          <button onclick="scrollCarousel(-220)" aria-label="Skrol Kiri" class="w-7 h-7 rounded-full bg-slate-200 hover:bg-emerald-600 hover:text-white flex items-center justify-center text-xs transition shadow-sm active:scale-95">
-            <i class="fa-solid fa-chevron-left"></i>
-          </button>
-          <button onclick="scrollCarousel(220)" aria-label="Skrol Kanan" class="w-7 h-7 rounded-full bg-slate-200 hover:bg-emerald-600 hover:text-white flex items-center justify-center text-xs transition shadow-sm active:scale-95">
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
+          <div class="absolute right-0 bottom-6 bg-white rounded-2xl shadow-lg border border-line px-4 py-3 text-sm flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-mangrove-50 text-mangrove-700 flex items-center justify-center"><i class="fa-solid fa-camera"></i></span>
+            <span><span class="font-semibold block">Kamera &amp; Lokasi</span><span class="text-muted text-xs">Diperlukan untuk AR</span></span>
+          </div>
         </div>
       </div>
-      
-      <div id="mediaCarousel" class="flex gap-3 overflow-x-auto no-scrollbar py-2 -mx-4 px-4 scroll-smooth cursor-grab">
-        <!-- 1. VIDEO DEMO POPUP 3D -->
-        <div class="w-72 sm:w-96 shrink-0 bg-slate-900 rounded-2xl overflow-hidden border border-slate-700 shadow-sm flex flex-col justify-between p-1.5">
-          <div class="w-full h-80 flex items-center justify-center bg-black rounded-xl overflow-hidden">
-            <video controls class="w-full h-full object-contain rounded-xl">
-              <source src="videopop.mp4" type="video/mp4">
+    </section>
+
+    <!-- 6 MISI (TABS) -->
+    <section id="misi" class="scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-5 py-20">
+        <div class="max-w-2xl space-y-4 mb-10">
+          <p class="text-mangrove-700 font-semibold text-sm flex items-center gap-2"><i class="fa-solid fa-vr-cardboard"></i> 6 misi AR</p>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">Setiap misi, satu cerita Cikong.</h2>
+          <p class="text-lg text-muted">Pilih misi untuk lihat apa yang anda akan buat. <span class="md:hidden">Leret senarai misi ke kiri untuk lihat semua 6.</span></p>
+        </div>
+
+        <div role="tablist" aria-label="Pilih misi" class="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 pb-2 mb-8">
+          <button role="tab" class="tab shrink-0 border border-line bg-white rounded-full px-4 py-2.5 text-sm font-semibold flex items-center gap-2 transition hover:border-mangrove-500" aria-selected="true" aria-controls="m1" id="t1">
+            <img src="icon-poi-bakau-minyak.png" alt="" class="w-6 h-6 object-contain" onerror="this.remove()"> 1 · Bakau Minyak</button>
+          <button role="tab" class="tab shrink-0 border border-line bg-white rounded-full px-4 py-2.5 text-sm font-semibold flex items-center gap-2 transition hover:border-mangrove-500" aria-selected="false" aria-controls="m2" id="t2">
+            <img src="icon-poi-belacak.png" alt="" class="w-6 h-6 object-contain" onerror="this.remove()"> 2 · Ikan Belacak</button>
+          <button role="tab" class="tab shrink-0 border border-line bg-white rounded-full px-4 py-2.5 text-sm font-semibold flex items-center gap-2 transition hover:border-mangrove-500" aria-selected="false" aria-controls="m3" id="t3">
+            <img src="icon-poi-burung.png" alt="" class="w-6 h-6 object-contain" onerror="this.remove()"> 3 · Burung Hijrah</button>
+          <button role="tab" class="tab shrink-0 border border-line bg-white rounded-full px-4 py-2.5 text-sm font-semibold flex items-center gap-2 transition hover:border-mangrove-500" aria-selected="false" aria-controls="m4" id="t4">
+            <img src="icon-poi-jeti.png" alt="" class="w-6 h-6 object-contain" onerror="this.remove()"> 4 · Jeti 3 Negara</button>
+          <button role="tab" class="tab shrink-0 border border-line bg-white rounded-full px-4 py-2.5 text-sm font-semibold flex items-center gap-2 transition hover:border-mangrove-500" aria-selected="false" aria-controls="m5" id="t5">
+            <img src="icon-poi-api-api.png" alt="" class="w-6 h-6 object-contain" onerror="this.remove()"> 5 · Api-Api Putih</button>
+          <button role="tab" class="tab shrink-0 border border-line bg-white rounded-full px-4 py-2.5 text-sm font-semibold flex items-center gap-2 transition hover:border-mangrove-500" aria-selected="false" aria-controls="m6" id="t6">
+            <img src="icon-poi-globe.png" alt="" class="w-6 h-6 object-contain" onerror="this.remove()"> 6 · Tugu Glob</button>
+        </div>
+
+        <div id="misiPanels">
+          <!-- template panel: text left, phone right -->
+          <div role="tabpanel" id="m1" aria-labelledby="t1" class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="space-y-5 order-2 md:order-1">
+              <span class="text-sm font-semibold text-mangrove-700">Misi 1 daripada 6</span>
+              <h3 class="text-3xl font-extrabold tracking-tight">Bakau Minyak &amp; Pop-Up 3D</h3>
+              <figure class="bg-white border border-line rounded-3xl p-5 flex gap-4">
+                <img src="avatar-cikong2.png" alt="" class="w-12 h-12 rounded-full object-cover object-top bg-mangrove-50 shrink-0" onerror="fb(this,'C',48,48)">
+                <blockquote class="text-[17px] leading-relaxed">"Sebab apa dinamakan Bakau Minyak? Haa, tengok daunnya berkilat macam disapu minyak dan akarnya berbentuk jangkang! Boleh imbas Pokok Bakau Minyak sebenar di Taman Negara Tanjung Piai ATAU guna Pokok Pop-Up 3D pada brosur cetak!"
+                  <figcaption class="text-sm text-muted mt-2 font-semibold">Cikong</figcaption></blockquote>
+              </figure>
+              <p class="flex items-center gap-2 text-muted"><i class="fa-solid fa-house-chimney text-mangrove-500"></i> <span>Boleh dibuat di rumah atau kelas dengan <a href="#popup" class="font-semibold text-mangrove-700 underline underline-offset-2">pokok pop-up</a>.</span></p>
+            </div>
+            <div class="order-1 md:order-2 flex justify-center"><div class="phone w-[240px] sm:w-[270px]"><div class="screen"><img src="misi1-bakau-minyak.jpg" alt="Rajah Misi 1: Pokok Bakau Minyak dan AR Cikong" loading="lazy" onerror="fb(this,'Misi 1')"></div></div></div>
+          </div>
+
+          <div role="tabpanel" id="m2" aria-labelledby="t2" hidden class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="space-y-5 order-2 md:order-1">
+              <span class="text-sm font-semibold text-mangrove-700">Misi 2 daripada 6</span>
+              <h3 class="text-3xl font-extrabold tracking-tight">Ikan Belacak &amp; Hidupan Lumpur</h3>
+              <figure class="bg-white border border-line rounded-3xl p-5 flex gap-4">
+                <img src="avatar-cikong2.png" alt="" class="w-12 h-12 rounded-full object-cover object-top bg-mangrove-50 shrink-0" onerror="fb(this,'C',48,48)">
+                <blockquote class="text-[17px] leading-relaxed">"Cuba pandang ke bawah lumpur! Ada hidupan bergerak-gerak! Haa, itu ikan belacak! Unik betul, ikan ini boleh bernafas di darat dan dalam air. Dalam misi ini, kawan-kawan kena cari 6 haiwan tersembunyi menggunakan AR!"
+                  <figcaption class="text-sm text-muted mt-2 font-semibold">Cikong</figcaption></blockquote>
+              </figure>
+              <p class="flex items-center gap-2 text-muted"><i class="fa-solid fa-magnifying-glass text-mangrove-500"></i> Cabaran: cari 6 haiwan tersembunyi.</p>
+            </div>
+            <div class="order-1 md:order-2 flex justify-center"><div class="phone w-[240px] sm:w-[270px]"><div class="screen"><img src="misi2-ikan-belacak.jpg" alt="Rajah Misi 2: Ikan Belacak" loading="lazy" onerror="fb(this,'Misi 2')"></div></div></div>
+          </div>
+
+          <div role="tabpanel" id="m3" aria-labelledby="t3" hidden class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="space-y-5 order-2 md:order-1">
+              <span class="text-sm font-semibold text-mangrove-700">Misi 3 daripada 6</span>
+              <h3 class="text-3xl font-extrabold tracking-tight">Burung Hijrah &amp; Laluan Migrasi</h3>
+              <figure class="bg-white border border-line rounded-3xl p-5 flex gap-4">
+                <img src="avatar-cikong2.png" alt="" class="w-12 h-12 rounded-full object-cover object-top bg-mangrove-50 shrink-0" onerror="fb(this,'C',48,48)">
+                <blockquote class="text-[17px] leading-relaxed">"Lihat di awan sana! Banyak burung terbang jauh dari negara sejuk. Tanjung Piai ialah persinggahan penting laluan migrasi burung (East Asian-Australasian Flyway). Jom gunakan AR untuk selamatkan burung daripada tumpahan minyak!"
+                  <figcaption class="text-sm text-muted mt-2 font-semibold">Cikong</figcaption></blockquote>
+              </figure>
+              <p class="flex items-center gap-2 text-muted"><i class="fa-solid fa-dove text-mangrove-500"></i> Cabaran: selamatkan burung daripada tumpahan minyak.</p>
+            </div>
+            <div class="order-1 md:order-2 flex justify-center"><div class="phone w-[240px] sm:w-[270px]"><div class="screen"><img src="misi3-burung-hijrah.jpg" alt="Rajah Misi 3: Burung Hijrah" loading="lazy" onerror="fb(this,'Misi 3')"></div></div></div>
+          </div>
+
+          <div role="tabpanel" id="m4" aria-labelledby="t4" hidden class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="space-y-5 order-2 md:order-1">
+              <span class="text-sm font-semibold text-mangrove-700">Misi 4 daripada 6</span>
+              <h3 class="text-3xl font-extrabold tracking-tight">Jeti 3 Negara &amp; Arah GPS</h3>
+              <figure class="bg-white border border-line rounded-3xl p-5 flex gap-4">
+                <img src="avatar-cikong2.png" alt="" class="w-12 h-12 rounded-full object-cover object-top bg-mangrove-50 shrink-0" onerror="fb(this,'C',48,48)">
+                <blockquote class="text-[17px] leading-relaxed">"Bila berada di Jeti Tanjung Piai, bertentangan dengan kita ialah Pulau Karimun, Indonesia, dan di sebelah sana ialah Singapura! Hidupkan GPS pada telefon bimbit anda untuk mengesan jarak sebenar lokasi anda ke 3 negara ini!"
+                  <figcaption class="text-sm text-muted mt-2 font-semibold">Cikong</figcaption></blockquote>
+              </figure>
+              <p class="flex items-center gap-2 text-muted"><i class="fa-solid fa-location-crosshairs text-mangrove-500"></i> Perlu GPS dihidupkan &amp; berada di jeti.</p>
+            </div>
+            <div class="order-1 md:order-2 flex justify-center"><div class="phone w-[240px] sm:w-[270px]"><div class="screen"><img src="misi4-jeti-3-negara.jpg" alt="Rajah Misi 4: Jeti 3 Negara" loading="lazy" onerror="fb(this,'Misi 4')"></div></div></div>
+          </div>
+
+          <div role="tabpanel" id="m5" aria-labelledby="t5" hidden class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="space-y-5 order-2 md:order-1">
+              <span class="text-sm font-semibold text-mangrove-700">Misi 5 daripada 6</span>
+              <h3 class="text-3xl font-extrabold tracking-tight">Pokok Api-Api Putih (Akar Pensel)</h3>
+              <figure class="bg-white border border-line rounded-3xl p-5 flex gap-4">
+                <img src="avatar-cikong2.png" alt="" class="w-12 h-12 rounded-full object-cover object-top bg-mangrove-50 shrink-0" onerror="fb(this,'C',48,48)">
+                <blockquote class="text-[17px] leading-relaxed">"Tadi Pokok Bakau Minyak akarnya bentuk jangkang, tetapi Pokok Api-Api Putih ini akarnya pacak naik atas lumpur macam pensel! Haa, itu akar pneumatofor untuk bernafas sewaktu air surut!"
+                  <figcaption class="text-sm text-muted mt-2 font-semibold">Cikong</figcaption></blockquote>
+              </figure>
+              <p class="flex items-center gap-2 text-muted"><i class="fa-solid fa-seedling text-mangrove-500"></i> Belajar: akar pneumatofor bernafas.</p>
+            </div>
+            <div class="order-1 md:order-2 flex justify-center"><div class="phone w-[240px] sm:w-[270px]"><div class="screen"><img src="misi5-api-api-putih.jpg" alt="Rajah Misi 5: Api-Api Putih" loading="lazy" onerror="fb(this,'Misi 5')"></div></div></div>
+          </div>
+
+          <div role="tabpanel" id="m6" aria-labelledby="t6" hidden class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="space-y-5 order-2 md:order-1">
+              <span class="text-sm font-semibold text-mangrove-700">Misi 6 daripada 6</span>
+              <h3 class="text-3xl font-extrabold tracking-tight">Tugu Glob Penghujung Asia</h3>
+              <figure class="bg-white border border-line rounded-3xl p-5 flex gap-4">
+                <img src="avatar-cikong2.png" alt="" class="w-12 h-12 rounded-full object-cover object-top bg-mangrove-50 shrink-0" onerror="fb(this,'C',48,48)">
+                <blockquote class="text-[17px] leading-relaxed">"Tahniah! Anda sudah sampai di Tugu Glob Ikonik Tanjung Piai — Penghujung Paling Selatan Benua Asia! Jom ambil gambar selfie bersama Tugu Glob ini!"
+                  <figcaption class="text-sm text-muted mt-2 font-semibold">Cikong</figcaption></blockquote>
+              </figure>
+              <p class="flex items-center gap-2 text-muted"><i class="fa-solid fa-camera-retro text-mangrove-500"></i> <span>Misi akhir: selfie di Tugu Glob, kemudian isi <a href="https://forms.gle/xVWYBEA2Zswp87BDA" target="_blank" rel="noopener" class="font-semibold text-mangrove-700 underline underline-offset-2">Borang PASCA</a>.</span></p>
+            </div>
+            <div class="order-1 md:order-2 flex justify-center"><div class="phone w-[240px] sm:w-[270px]"><div class="screen"><img src="misi6-tugu-glob.png" alt="Rajah Misi 6: Tugu Glob Tanjung Piai" loading="lazy" onerror="fb(this,'Misi 6')"></div></div></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 mt-10">
+          <button type="button" id="prevMisi" class="w-11 h-11 rounded-full border border-line bg-white hover:border-mangrove-500 flex items-center justify-center" aria-label="Misi sebelum"><i class="fa-solid fa-arrow-left"></i></button>
+          <span id="misiCount" class="text-sm font-semibold text-muted w-16 text-center">1 / 6</span>
+          <button type="button" id="nextMisi" class="w-11 h-11 rounded-full bg-mangrove-700 text-white hover:bg-mangrove-800 flex items-center justify-center" aria-label="Misi seterusnya"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- POKOK POP-UP 3D -->
+    <section id="popup" class="bg-sand scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-5 py-20 space-y-12">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div class="space-y-5">
+            <p class="text-mangrove-700 font-semibold text-sm flex items-center gap-2"><i class="fa-solid fa-scissors"></i> Aktiviti di rumah &amp; kelas</p>
+            <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">Tiada paya? Buat pokok sendiri.</h2>
+            <p class="text-lg text-muted max-w-md">Cetak template, potong dan lipat. Pokok Pop-Up 3D boleh diimbas seperti pokok bakau sebenar untuk Misi 1.</p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a href="pokok-popup-bakau.pdf" download class="bg-mangrove-700 hover:bg-mangrove-800 text-white font-semibold rounded-full px-5 py-3 flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-download"></i> Template Pokok (PDF)
+              </a>
+              <a href="brosur-kembarapiai.pdf" download class="bg-white border border-line hover:border-mangrove-500 font-semibold rounded-full px-5 py-3 flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-map"></i> Brosur Lipat 2 Peta (PDF)
+              </a>
+            </div>
+            <p class="text-sm text-muted">Tip: cetak di atas kertas keras/A4 tebal supaya pokok boleh berdiri.</p>
+          </div>
+          <div class="bg-ink rounded-3xl p-2 shadow-xl">
+            <video controls preload="metadata" playsinline class="w-full aspect-video rounded-2xl bg-black object-contain">
+              <source src="videopop.mp4#t=0.5" type="video/mp4">
               Pelayar anda tidak menyokong paparan video.
             </video>
-          </div>
-          <span class="text-[10px] text-slate-300 py-1 font-semibold text-center block">Demo Pokok Pop-Up 3D</span>
-        </div>
-
-        <!-- 2. SKRIN INTRO 1: LAMAN UTAMA -->
-        <div class="w-44 sm:w-48 shrink-0 bg-slate-900/5 rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col p-1.5">
-          <img src="intro1-utama.jpg" alt="Laman Utama" class="w-full h-80 object-contain rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x350?text=Skrin+Utama';">
-          <span class="text-[10px] font-bold text-slate-700 text-center py-1">Laman Utama</span>
-        </div>
-
-        <!-- 3. SKRIN INTRO 2: PETA LOKASI -->
-        <div class="w-44 sm:w-48 shrink-0 bg-slate-900/5 rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col p-1.5">
-          <img src="intro2-lokasi.jpg" alt="Peta Lokasi" class="w-full h-80 object-contain rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x350?text=Peta+Lokasi';">
-          <span class="text-[10px] font-bold text-slate-700 text-center py-1">Peta Lokasi</span>
-        </div>
-
-        <!-- 4. SKRIN INTRO 3: PETA 6 MISI -->
-        <div class="w-44 sm:w-48 shrink-0 bg-slate-900/5 rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col p-1.5">
-          <img src="intro3-peta-misi.jpg" alt="Peta 6 Misi" class="w-full h-80 object-contain rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x350?text=Peta+6+Misi';">
-          <span class="text-[10px] font-bold text-slate-700 text-center py-1">Peta 6 Misi</span>
-        </div>
-
-        <!-- 5. PRATONTON MISI 1 -->
-        <div class="w-44 sm:w-48 shrink-0 bg-slate-900/5 rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col p-1.5">
-          <img src="misi1-bakau-minyak1.jpg" alt="Misi 1" class="w-full h-80 object-contain rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x350?text=Misi+1+Bakau+Minyak';">
-          <span class="text-[10px] font-bold text-slate-700 text-center py-1">Misi 1: Bakau Minyak</span>
-        </div>
-
-        <!-- 6. PRATONTON MISI 2 -->
-        <div class="w-44 sm:w-48 shrink-0 bg-slate-900/5 rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col p-1.5">
-          <img src="misi2-ikan-belacak1.jpeg" alt="Misi 2" class="w-full h-80 object-contain rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x350?text=Misi+2+Ikan+Belacak';">
-          <span class="text-[10px] font-bold text-slate-700 text-center py-1">Misi 2: Ikan Belacak</span>
-        </div>
-
-        <!-- 7. PRATONTON MISI 3 -->
-        <div class="w-44 sm:w-48 shrink-0 bg-slate-900/5 rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col p-1.5">
-          <img src="misi3-burung-hijrah1.jpeg" alt="Misi 3" class="w-full h-80 object-contain rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x350?text=Misi+3+Burung+Hijrah';">
-          <span class="text-[10px] font-bold text-slate-700 text-center py-1">Misi 3: Burung Hijrah</span>
-        </div>
-
-        <!-- 8. PRATONTON MISI 4 -->
-        <div class="w-44 sm:w-48 shrink-0 bg-slate-900/5 rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col p-1.5">
-          <img src="misi4-jeti-3-negara1.jpeg" alt="Misi 4" class="w-full h-80 object-contain rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x350?text=Misi+4+Jeti+3+Negara';">
-          <span class="text-[10px] font-bold text-slate-700 text-center py-1">Misi 4: Jeti 3 Negara</span>
-        </div>
-
-        <!-- 9. PRATONTON MISI 5 -->
-        <div class="w-44 sm:w-48 shrink-0 bg-slate-900/5 rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col p-1.5">
-          <img src="misi5-api-api-putih1.jpg" alt="Misi 5" class="w-full h-80 object-contain rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x350?text=Misi+5+Api-Api+Putih';">
-          <span class="text-[10px] font-bold text-slate-700 text-center py-1">Misi 5: Api-Api Putih</span>
-        </div>
-
-        <!-- 10. PRATONTON MISI 6 -->
-        <div class="w-44 sm:w-48 shrink-0 bg-slate-900/5 rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col p-1.5">
-          <img src="misi6-tugu-glob1.jpg" alt="Misi 6" class="w-full h-80 object-contain rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x350?text=Misi+6+Tugu+Glob';">
-          <span class="text-[10px] font-bold text-slate-700 text-center py-1">Misi 6: Tugu Glob</span>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ABOUT THIS APP (PENCERITAAN KEMBARA CIKONG - 6 MISI) -->
-    <div id="about" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-6">
-      
-      <div class="border-b border-slate-100 pb-3 flex items-center gap-3.5">
-        <!-- GAMBAR CIKONG -->
-        <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-emerald-50 border border-emerald-200/80 p-0.5 shadow-sm flex items-center justify-center overflow-hidden">
-          <img src="avatar-cikong2.png" alt="Avatar Cikong" class="w-full h-full object-cover object-top rounded-xl" onerror="this.onerror=null; this.src='https://via.placeholder.com/80?text=Cikong';">
-        </div>
-
-        <div>
-          <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-            <i class="fa-solid fa-circle-info text-emerald-600"></i> Mengenai Kembara Ini
-          </h2>
-          <p class="text-xs text-slate-500 mt-0.5">
-            Dalam aplikasi KembARaPiai ada 6 misi menarik. Jom ikuti penceritaan Cikong untuk 6 misi ini!
-          </p>
-        </div>
-      </div>
-
-      <!-- KISAH & RAJAH 6 MISI CIKONG -->
-      <div class="space-y-6">
-        
-        <!-- MISI 1 -->
-        <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-100">
-          <div class="flex items-center gap-2.5">
-            <img src="icon-poi-bakau-minyak.png" alt="Icon Misi 1" class="w-10 h-10 sm:w-12 sm:h-12 object-contain rounded-xl bg-emerald-100 p-1 shrink-0 shadow-sm" onerror="this.onerror=null; this.src='https://via.placeholder.com/48?text=M1';">
-            <h3 class="text-sm sm:text-base font-bold text-slate-800">Misi 1: Bakau Minyak &amp; Pop-Up 3D</h3>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            <strong class="text-emerald-700">Cikong:</strong> "Sebab apa dinamakan Bakau Minyak? Haa, tengok daunnya berkilat macam disapu minyak dan akarnya berbentuk jangkang! Boleh imbas Pokok Bakau Minyak sebenar di Taman Negara Tanjung Piai ATAU guna Pokok Pop-Up 3D pada brosur cetak!"
-          </p>
-          <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
-            <img src="misi1-bakau-minyak.jpg" alt="Rajah Misi 1" class="w-full max-h-[480px] object-contain rounded-lg bg-slate-900/5 p-1" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500?text=Rajah+Misi+1+Bakau+Minyak';">
-            <span class="text-[10px] text-slate-400 mt-1.5 block font-medium">Rajah Misi 1: Pokok Bakau Minyak &amp; AR Cikong</span>
+            <p class="text-white/80 text-sm font-medium px-3 py-2"><i class="fa-solid fa-play text-mangrove-200 mr-1.5"></i> Tonton demo Pokok Pop-Up 3D (23 saat)</p>
           </div>
         </div>
 
-        <!-- MISI 2 -->
-        <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-100">
-          <div class="flex items-center gap-2.5">
-            <img src="icon-poi-belacak.png" alt="Icon Misi 2" class="w-10 h-10 sm:w-12 sm:h-12 object-contain rounded-xl bg-emerald-100 p-1 shrink-0 shadow-sm" onerror="this.onerror=null; this.src='https://via.placeholder.com/48?text=M2';">
-            <h3 class="text-sm sm:text-base font-bold text-slate-800">Misi 2: Ikan Belacak &amp; Hidupan Lumpur</h3>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            <strong class="text-emerald-700">Cikong:</strong> "Cuba pandang ke bawah lumpur! Ada hidupan bergerak-gerak! Haa, itu ikan belacak! Unik betul, ikan ini boleh bernafas di darat dan dalam air. Dalam misi ini, kawan-kawan kena cari 6 haiwan tersembunyi menggunakan AR!"
-          </p>
-          <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
-            <img src="misi2-ikan-belacak.jpg" alt="Rajah Misi 2" class="w-full max-h-[480px] object-contain rounded-lg bg-slate-900/5 p-1" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500?text=Rajah+Misi+2+Ikan+Belacak';">
-            <span class="text-[10px] text-slate-400 mt-1.5 block font-medium">Rajah Misi 2: Ikan Belacak</span>
-          </div>
-        </div>
+        <ol class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <li class="bg-white rounded-3xl border border-line p-3 space-y-3">
+            <div class="h-48 bg-paper rounded-2xl overflow-hidden flex items-center justify-center"><img src="manual-step1-potong.jpeg" alt="Langkah 1: potong" loading="lazy" class="w-full h-full object-contain" onerror="fb(this,'1. Potong',150,250)"></div>
+            <div class="px-1 pb-1"><p class="text-sm font-semibold text-mangrove-700">Langkah 1</p><p class="font-bold">Potong</p><p class="text-sm text-muted">Ikut garisan luar kanopi &amp; akar.</p></div>
+          </li>
+          <li class="bg-white rounded-3xl border border-line p-3 space-y-3">
+            <div class="h-48 bg-paper rounded-2xl overflow-hidden flex items-center justify-center"><img src="manual-step2-lipat.jpeg" alt="Langkah 2: lipat" loading="lazy" class="w-full h-full object-contain" onerror="fb(this,'2. Lipat',150,250)"></div>
+            <div class="px-1 pb-1"><p class="text-sm font-semibold text-mangrove-700">Langkah 2</p><p class="font-bold">Lipat</p><p class="text-sm text-muted">Lipat di garis tengah batang.</p></div>
+          </li>
+          <li class="bg-white rounded-3xl border border-line p-3 space-y-3">
+            <div class="h-48 bg-paper rounded-2xl overflow-hidden flex items-center justify-center"><img src="manual-step3-gam.jpeg" alt="Langkah 3: gam tapak" loading="lazy" class="w-full h-full object-contain" onerror="fb(this,'3. Gam',150,250)"></div>
+            <div class="px-1 pb-1"><p class="text-sm font-semibold text-mangrove-700">Langkah 3</p><p class="font-bold">Gam tapak</p><p class="text-sm text-muted">Sapu gam &amp; tampal pada brosur.</p></div>
+          </li>
+          <li class="bg-white rounded-3xl border border-line p-3 space-y-3">
+            <div class="h-48 bg-paper rounded-2xl overflow-hidden flex items-center justify-center"><img src="manual-step4-berdiri.jpeg" alt="Langkah 4: pokok berdiri" loading="lazy" class="w-full h-full object-contain" onerror="fb(this,'4. Berdiri',150,250)"></div>
+            <div class="px-1 pb-1"><p class="text-sm font-semibold text-mangrove-700">Langkah 4</p><p class="font-bold">Berdiri 3D!</p><p class="text-sm text-muted">Buka brosur, pokok akan berdiri.</p></div>
+          </li>
+        </ol>
 
-        <!-- MISI 3 -->
-        <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-100">
-          <div class="flex items-center gap-2.5">
-            <img src="icon-poi-burung.png" alt="Icon Misi 3" class="w-10 h-10 sm:w-12 sm:h-12 object-contain rounded-xl bg-emerald-100 p-1 shrink-0 shadow-sm" onerror="this.onerror=null; this.src='https://via.placeholder.com/48?text=M3';">
-            <h3 class="text-sm sm:text-base font-bold text-slate-800">Misi 3: Burung Hijrah &amp; Laluan Migrasi</h3>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            <strong class="text-emerald-700">Cikong:</strong> "Lihat di awan sana! Banyak burung terbang jauh dari negara sejuk. Tanjung Piai ialah persinggahan penting laluan migrasi burung (East Asian-Australasian Flyway). Jom gunakan AR untuk selamatkan burung daripada tumpahan minyak!"
-          </p>
-          <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
-            <img src="misi3-burung-hijrah.jpg" alt="Rajah Misi 3" class="w-full max-h-[480px] object-contain rounded-lg bg-slate-900/5 p-1" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500?text=Rajah+Misi+3+Burung+Hijrah';">
-            <span class="text-[10px] text-slate-400 mt-1.5 block font-medium">Rajah Misi 3: Burung Hijrah</span>
-          </div>
-        </div>
-
-        <!-- MISI 4 -->
-        <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-100">
-          <div class="flex items-center gap-2.5">
-            <img src="icon-poi-jeti.png" alt="Icon Misi 4" class="w-10 h-10 sm:w-12 sm:h-12 object-contain rounded-xl bg-emerald-100 p-1 shrink-0 shadow-sm" onerror="this.onerror=null; this.src='https://via.placeholder.com/48?text=M4';">
-            <h3 class="text-sm sm:text-base font-bold text-slate-800">Misi 4: Jeti 3 Negara &amp; Arah GPS</h3>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            <strong class="text-emerald-700">Cikong:</strong> "Bila berada di Jeti Tanjung Piai, bertentangan dengan kita ialah Pulau Karimun, Indonesia, dan di sebelah sana ialah Singapura! Hidupkan GPS pada telefon bimbit anda untuk mengesan jarak sebenar lokasi anda ke 3 negara ini!"
-          </p>
-          <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
-            <img src="misi4-jeti-3-negara.jpg" alt="Rajah Misi 4" class="w-full max-h-[480px] object-contain rounded-lg bg-slate-900/5 p-1" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500?text=Rajah+Misi+4+Jeti+3+Negara';">
-            <span class="text-[10px] text-slate-400 mt-1.5 block font-medium">Rajah Misi 4: Jeti 3 Negara</span>
-          </div>
-        </div>
-
-        <!-- MISI 5 -->
-        <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-100">
-          <div class="flex items-center gap-2.5">
-            <img src="icon-poi-api-api.png" alt="Icon Misi 5" class="w-10 h-10 sm:w-12 sm:h-12 object-contain rounded-xl bg-emerald-100 p-1 shrink-0 shadow-sm" onerror="this.onerror=null; this.src='https://via.placeholder.com/48?text=M5';">
-            <h3 class="text-sm sm:text-base font-bold text-slate-800">Misi 5: Pokok Api-Api Putih (Akar Pensel)</h3>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            <strong class="text-emerald-700">Cikong:</strong> "Tadi Pokok Bakau Minyak akarnya bentuk jangkang, tetapi Pokok Api-Api Putih ini akarnya pacak naik atas lumpur macam pensel! Haa, itu akar pneumatofor untuk bernafas sewaktu air surut!"
-          </p>
-          <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
-            <img src="misi5-api-api-putih.jpg" alt="Rajah Misi 5" class="w-full max-h-[480px] object-contain rounded-lg bg-slate-900/5 p-1" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500?text=Rajah+Misi+5+Api-Api+Putih';">
-            <span class="text-[10px] text-slate-400 mt-1.5 block font-medium">Rajah Misi 5: Api-Api Putih</span>
-          </div>
-        </div>
-
-        <!-- MISI 6 -->
-        <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-100">
-          <div class="flex items-center gap-2.5">
-            <img src="icon-poi-globe.png" alt="Icon Misi 6" class="w-10 h-10 sm:w-12 sm:h-12 object-contain rounded-xl bg-emerald-100 p-1 shrink-0 shadow-sm" onerror="this.onerror=null; this.src='https://via.placeholder.com/48?text=M6';">
-            <h3 class="text-sm sm:text-base font-bold text-slate-800">Misi 6: Tugu Glob Penghujung Asia</h3>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            <strong class="text-emerald-700">Cikong:</strong> "Tahniah! Anda sudah sampai di Tugu Glob Ikonik Tanjung Piai — Penghujung Paling Selatan Benua Asia! Jom ambil gambar selfie bersama Tugu Glob ini!"
-          </p>
-          <div class="bg-white p-2 rounded-xl border border-slate-200 text-center">
-            <img src="misi6-tugu-glob.png" alt="Rajah Misi 6" class="w-full max-h-[480px] object-contain rounded-lg bg-slate-900/5 p-1" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500?text=Rajah+Misi+6+Tugu+Glob';">
-            <span class="text-[10px] text-slate-400 mt-1.5 block font-medium">Rajah Misi 6: Tugu Glob Tanjung Piai</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- MANUAL PANDUAN POKOK POP-UP 3D (INLINE CONTENT WITH IMAGES) -->
-    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-5">
-      <h2 class="text-base font-bold text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3">
-        <i class="fa-solid fa-book-open text-emerald-600"></i> Panduan Pokok Pop-Up 3D
-      </h2>
-
-      <!-- BAHAGIAN A -->
-      <div class="space-y-3">
-        <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
-          <i class="fa-solid fa-scissors"></i> Bahagian A — Potong &amp; Tampal Pokok
-        </h3>
-
-        <!-- NOTIS & BUTANG MUAT TURUN PDF TEMPLATE -->
-        <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 text-amber-900 text-xs">
-            <i class="fa-solid fa-file-pdf text-rose-500 text-xl shrink-0"></i>
-            <div>
-              <span class="font-bold block text-slate-800">Langkah 0: Muat Turun &amp; Cetak Template</span>
-              <span class="text-[11px] text-slate-600">Cetak fail template ini di atas kertas keras/A4 terlebih dahulu sebelum mula memotong.</span>
-            </div>
-          </div>
-          <a href="pokok-popup-bakau.pdf" download class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg transition shadow-sm shrink-0 flex items-center gap-1.5 w-full sm:w-auto justify-center">
-            <i class="fa-solid fa-download"></i> Download PDF Template
-          </a>
-        </div>
-        
-        <!-- STEP IMAGES GRID -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-          <!-- STEP 1 -->
-          <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 text-center space-y-1.5 flex flex-col justify-between">
-            <div class="w-full h-48 bg-slate-900/5 rounded-lg overflow-hidden p-1 flex items-center justify-center">
-              <img src="manual-step1-potong.jpeg" alt="Langkah 1 Potong" class="w-full h-full object-contain rounded" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x250?text=1.+Potong';">
-            </div>
-            <div>
-              <span class="text-[11px] font-bold text-slate-700 block">1. Potong</span>
-              <p class="text-[10px] text-slate-500 leading-tight">Ikut garisan luar kanopi &amp; akar.</p>
-            </div>
-          </div>
-
-          <!-- STEP 2 -->
-          <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 text-center space-y-1.5 flex flex-col justify-between">
-            <div class="w-full h-48 bg-slate-900/5 rounded-lg overflow-hidden p-1 flex items-center justify-center">
-              <img src="manual-step2-lipat.jpeg" alt="Langkah 2 Lipat" class="w-full h-full object-contain rounded" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x250?text=2.+Lipat';">
-            </div>
-            <div>
-              <span class="text-[11px] font-bold text-slate-700 block">2. Lipat</span>
-              <p class="text-[10px] text-slate-500 leading-tight">Lipat di garis tengah batang.</p>
-            </div>
-          </div>
-
-          <!-- STEP 3 -->
-          <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 text-center space-y-1.5 flex flex-col justify-between">
-            <div class="w-full h-48 bg-slate-900/5 rounded-lg overflow-hidden p-1 flex items-center justify-center">
-              <img src="manual-step3-gam.jpeg" alt="Langkah 3 Gam Tapak" class="w-full h-full object-contain rounded" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x250?text=3.+Gam+Tapak';">
-            </div>
-            <div>
-              <span class="text-[11px] font-bold text-slate-700 block">3. Gam Tapak</span>
-              <p class="text-[10px] text-slate-500 leading-tight">Sapu gam &amp; tampal pada brosur.</p>
-            </div>
-          </div>
-
-          <!-- STEP 4 -->
-          <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 text-center space-y-1.5 flex flex-col justify-between">
-            <div class="w-full h-48 bg-slate-900/5 rounded-lg overflow-hidden p-1 flex items-center justify-center">
-              <img src="manual-step4-berdiri.jpeg" alt="Langkah 4 Berdiri" class="w-full h-full object-contain rounded" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x250?text=4.+Berdiri!';">
-            </div>
-            <div>
-              <span class="text-[11px] font-bold text-slate-700 block">4. Berdiri 3D!</span>
-              <p class="text-[10px] text-slate-500 leading-tight">Buka brosur, pokok akan berdiri.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BAHAGIAN B -->
-      <div class="space-y-3 border-t border-slate-100 pt-4">
-        <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
-          <i class="fa-solid fa-camera"></i> Bahagian B — Halakan Misi Bakau Minyak (AR)
-        </h3>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-          <div class="sm:col-span-2 space-y-1.5 text-xs text-slate-600">
-            <ol class="list-decimal list-inside space-y-1.5">
-              <li>Buka aplikasi KembARaPiai → Pilih <strong>Misi 1: Bakau Minyak</strong>.</li>
-              <li>Halakan kamera ke batang pokok — guna <strong>POKOK BAKAU SEBENAR</strong> (di paya) ATAU <strong>POKOK POP-UP 3D</strong> ini (di mana-mana).</li>
-              <li>Biar aplikasi 'map' pokok tersebut. Tekan OK untuk memaparkan butang interaktif AR.</li>
+        <div class="bg-white rounded-3xl border border-line p-6 sm:p-8 grid md:grid-cols-3 gap-8 items-center">
+          <div class="md:col-span-2 space-y-4">
+            <h3 class="text-2xl font-extrabold tracking-tight">Imbas pokok dengan aplikasi</h3>
+            <ol class="space-y-3">
+              <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-full bg-mangrove-50 text-mangrove-700 text-sm font-bold flex items-center justify-center">1</span><span>Buka KembARaPiai dan pilih <strong>Misi 1: Bakau Minyak</strong>.</span></li>
+              <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-full bg-mangrove-50 text-mangrove-700 text-sm font-bold flex items-center justify-center">2</span><span>Halakan kamera ke batang pokok: pokok bakau sebenar (di paya) <strong>atau</strong> pokok pop-up ini (di mana-mana).</span></li>
+              <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-full bg-mangrove-50 text-mangrove-700 text-sm font-bold flex items-center justify-center">3</span><span>Tunggu aplikasi mengecam pokok, kemudian tekan <strong>OK</strong> untuk melihat butang AR.</span></li>
             </ol>
           </div>
-
-          <!-- GAMBAR PAPARAN AR -->
-          <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 text-center space-y-1">
-            <div class="w-full h-64 bg-slate-900/5 rounded-lg overflow-hidden p-1 flex items-center justify-center">
-              <img src="manual-step5-paparan-ar.jpg" alt="Paparan AR Misi 1" class="w-full h-full object-contain rounded" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x350?text=Paparan+AR';">
-            </div>
-            <span class="text-[10px] text-slate-400 block font-medium">Paparan Imbasan AR Pokok</span>
-          </div>
+          <div class="flex justify-center"><div class="phone w-[190px]"><div class="screen"><img src="manual-step5-paparan-ar.jpg" alt="Paparan imbasan AR pokok" loading="lazy" onerror="fb(this,'Paparan AR')"></div></div></div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- BAHAN CETAK PDF SECTION -->
-    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3">
-      <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-        <i class="fa-solid fa-file-pdf text-emerald-600"></i> Bahan Cetak (PDF)
-      </h2>
-      <p class="text-xs text-slate-500 leading-relaxed">
-        Muat turun dan cetak bahan ini untuk aktiviti kembara AR bersama keluarga atau murid sekolah:
-      </p>
+    <!-- BANTUAN / FAQ -->
+    <section id="soalan" class="scroll-mt-16">
+      <div class="max-w-3xl mx-auto px-5 py-20 space-y-8">
+        <div class="space-y-3 text-center">
+          <p class="text-mangrove-700 font-semibold text-sm"><i class="fa-solid fa-circle-question mr-1.5"></i>Bantuan</p>
+          <h2 class="text-4xl font-extrabold tracking-tight">Ada masalah? Cuba ini dulu.</h2>
+        </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-        <!-- BROSUR LIPAT 2 -->
-        <a href="brosur-kembarapiai.pdf" download class="p-3.5 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl text-center transition block group">
-          <i class="fa-solid fa-book-open text-2xl text-emerald-600 group-hover:scale-110 transition-transform mb-1.5 block"></i>
-          <span class="text-xs font-bold text-slate-800 block">Brosur Lipat 2 Peta</span>
-          <span class="text-[10px] text-slate-400">brosur-kembarapiai.pdf</span>
-        </a>
-
-        <!-- TEMPLATE POKOK PAYA BAKAU 3D -->
-        <a href="pokok-popup-bakau.pdf" download class="p-3.5 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl text-center transition block group">
-          <img src="icon-poi-bakau-minyak.png" alt="Ikon Paya Bakau" class="w-7 h-7 mx-auto group-hover:scale-110 transition-transform mb-1.5 object-contain" onerror="this.onerror=null; this.src='https://via.placeholder.com/30?text=Bakau';">
-          <span class="text-xs font-bold text-slate-800 block">Template Pokok Pop-Up 3D</span>
-          <span class="text-[10px] text-slate-400">pokok-popup-bakau.pdf</span>
-        </a>
+        <div class="divide-y divide-line border-y border-line">
+          <details class="group py-1" id="android">
+            <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-semibold text-lg">Bila boleh muat turun di Android?<i class="fa-solid fa-plus text-mangrove-700 group-open:rotate-45 transition-transform"></i></summary>
+            <div class="pb-5 text-muted space-y-2">
+              <p class="play-faq">KembARaPiai akan berada di <strong class="text-ink">Google Play</strong> tidak lama lagi. Butang Google Play di laman ini akan aktif sebaik sahaja ia tersedia.</p>
+              <p>Aplikasi memerlukan Android 8.0 (Oreo) ke atas &amp; sokongan Google ARCore.</p>
+            </div>
+          </details>
+          <details class="group py-1">
+            <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-semibold text-lg">Cara pasang di iPhone / iPad?<i class="fa-solid fa-plus text-mangrove-700 group-open:rotate-45 transition-transform"></i></summary>
+            <ol class="pb-5 text-muted list-decimal pl-5 space-y-1.5">
+              <li>Muat turun aplikasi <strong class="text-ink">TestFlight</strong> daripada App Store (jika belum ada).</li>
+              <li>Tekan <a href="https://testflight.apple.com/join/DKSYmqKk" target="_blank" rel="noopener" class="font-semibold text-mangrove-700 underline underline-offset-2">Sertai TestFlight</a> untuk memasang KembARaPiai.</li>
+            </ol>
+          </details>
+          <details class="group py-1">
+            <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-semibold text-lg">Skrin hitam atau kamera tak keluar?<i class="fa-solid fa-plus text-mangrove-700 group-open:rotate-45 transition-transform"></i></summary>
+            <ol class="pb-5 text-muted list-decimal pl-5 space-y-1.5">
+              <li>Buka <strong class="text-ink">Tetapan (Settings)</strong> → <strong class="text-ink">Aplikasi (Apps)</strong> → pilih <strong class="text-ink">KembARaPiai</strong>.</li>
+              <li>Tekan <strong class="text-ink">Kebenaran (Permissions)</strong> → benarkan <strong class="text-ink">Kamera</strong> &amp; <strong class="text-ink">Lokasi</strong>.</li>
+              <li>Pastikan ikon <strong class="text-ink">GPS / Lokasi</strong> di bar atas telefon dihidupkan.</li>
+            </ol>
+          </details>
+          <details class="group py-1">
+            <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-semibold text-lg">Telefon saya boleh guna AR tak?<i class="fa-solid fa-plus text-mangrove-700 group-open:rotate-45 transition-transform"></i></summary>
+            <div class="pb-5 text-muted space-y-2">
+              <p>Android: perlukan Android 8.0 ke atas dengan sokongan Google ARCore.</p>
+              <p>Model entry-level (seperti Samsung A01/A02, Redmi 9A/10A) atau peranti Huawei tanpa Google Services mungkin tidak menyokong fungsi AR. Cuba guna telefon ibu bapa atau guru.</p>
+            </div>
+          </details>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- BORANG KAJI SELIDIK SECTION -->
-    <div id="survey" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3">
-      <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-        <i class="fa-solid fa-clipboard-list text-emerald-600"></i> Borang Kaji Selidik UKM/PTNJ
-      </h2>
-      <p class="text-xs text-slate-500 leading-relaxed">
-        Bantu kajian kami! Sila lengkapkan Borang PRA sebelum memulakan kembara dan Borang PASCA selepas selesai 6 Misi AR.
-      </p>
-
-      <div class="grid grid-cols-2 gap-3 pt-1">
-        <a href="https://forms.gle/fXdouxyjt128atmh8" target="_blank" class="p-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-center text-xs font-bold transition block">
-          📝 Borang PRA (Sebelum)
-        </a>
-        <a href="https://forms.gle/xVWYBEA2Zswp87BDA" target="_blank" class="p-3 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 rounded-xl text-center text-xs font-bold transition block">
-          📝 Borang PASCA (Selepas)
-        </a>
+    <!-- KAJI SELIDIK CTA -->
+    <section class="px-5 pb-20">
+      <div class="max-w-6xl mx-auto bg-mangrove-700 text-white rounded-[2rem] px-6 py-12 sm:px-12 grid md:grid-cols-[1fr_auto] gap-8 items-center relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-mangrove-600" aria-hidden="true"></div>
+        <div class="relative space-y-3 max-w-xl">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Bantu kajian UKM &amp; PTNJ</h2>
+          <p class="text-white/80 text-lg">Isi Borang PRA sebelum bermula, dan Borang PASCA selepas selesai 6 misi AR.</p>
+        </div>
+        <div class="relative flex flex-col sm:flex-row gap-3">
+          <a href="https://forms.gle/fXdouxyjt128atmh8" target="_blank" rel="noopener" class="bg-white text-mangrove-800 font-semibold rounded-full px-6 py-3.5 text-center hover:bg-mangrove-50 transition">1 · Borang PRA</a>
+          <a href="https://forms.gle/xVWYBEA2Zswp87BDA" target="_blank" rel="noopener" class="border border-white/50 hover:bg-white/10 font-semibold rounded-full px-6 py-3.5 text-center transition">2 · Borang PASCA</a>
+        </div>
       </div>
-    </div>
+    </section>
 
   </main>
 
-  <!-- LOGO KERJASAMA & FOOTER SECTION -->
-  <footer class="bg-white border-t border-slate-200 mt-8 py-6 text-center text-xs text-slate-500 space-y-4">
-    <!-- LOGO RAKAN KERJASAMA -->
-    <div class="max-w-2xl mx-auto px-4">
-      <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Kerjasama &amp; Rakan Penyelidikan</p>
-      <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 opacity-90">
-        <!-- LOGO UKM -->
-        <img src="logo-ukm.png" alt="Logo UKM" class="h-9 sm:h-11 object-contain" onerror="this.onerror=null; this.src='https://via.placeholder.com/120x40?text=UKM';">
-        <!-- LOGO PTNJ -->
-        <img src="logo-ptnj.png" alt="Logo Taman Negara Johor" class="h-9 sm:h-11 object-contain" onerror="this.onerror=null; this.src='https://via.placeholder.com/120x40?text=PTNJ';">
-        <!-- LOGO CAIT -->
-        <img src="logo-cait.png" alt="Logo CAIT" class="h-8 sm:h-10 object-contain" onerror="this.onerror=null; this.src='https://via.placeholder.com/100x35?text=CAIT';">
-        <!-- LOGO MYXLAB -->
-        <img src="logo-myxlab.png" alt="Logo MyXLab" class="h-8 sm:h-10 object-contain" onerror="this.onerror=null; this.src='https://via.placeholder.com/100x35?text=MyXLab';">
+  <footer class="border-t border-line bg-white">
+    <div class="max-w-6xl mx-auto px-5 py-10 flex flex-col md:flex-row gap-6 md:items-center justify-between text-sm text-muted">
+      <div class="space-y-1">
+        <p class="font-bold text-ink">KembARaPiai<sup>™</sup> · Taman Negara Johor, Tanjung Piai</p>
+        <p>Projek Penyelidikan FTSM, Universiti Kebangsaan Malaysia (UKM) &amp; Geran Penyelidikan Perbadanan Taman Negara Johor (PTNJ)</p>
       </div>
-    </div>
-
-    <!-- HAK CIPTA & TEKS FOOTER -->
-    <div class="max-w-2xl mx-auto px-4 border-t border-slate-100 pt-4 space-y-1">
-      <p class="font-bold text-slate-700">KembARaPiai<sup>™</sup> · Taman Negara Johor, Tanjung Piai</p>
-      <p class="text-[11px]">Projek Penyelidikan FTSM, Universiti Kebangsaan Malaysia (UKM) &amp; Geran Penyelidikan Perbadanan Taman Negara Johor (PTNJ)</p>
-      <p class="text-[10px] text-slate-400 pt-1">&copy; 2026 KembARaPiai. Hak Cipta Terpelihara.</p>
+      <p class="shrink-0">&copy; 2026 KembARaPiai. Hak Cipta Terpelihara.</p>
     </div>
   </footer>
 
-  <!-- SKRIP UNTUK SOKONGAN LERETAN TETIKUS & BUTANG -->
   <script>
-    const carousel = document.getElementById('mediaCarousel');
-
-    // Fungsi Klik Butang Anak Panah
-    function scrollCarousel(distance) {
-      carousel.scrollBy({ left: distance, behavior: 'smooth' });
+    // Google Play: aktifkan butang bila PLAY_URL diisi
+    if (window.PLAY_URL) {
+      document.querySelectorAll('[data-play]').forEach(a => {
+        a.href = window.PLAY_URL; a.target = '_blank'; a.rel = 'noopener';
+        const sub = a.querySelector('.play-sub'); if (sub) sub.textContent = 'Dapatkan di';
+      });
+      const faq = document.querySelector('.play-faq');
+      if (faq) faq.innerHTML = 'KembARaPiai kini ada di <a class="font-semibold text-mangrove-700 underline" target="_blank" rel="noopener" href="' + window.PLAY_URL + '">Google Play</a>.';
+      document.querySelectorAll('.play-soon').forEach(b => b.remove());
+    } else {
+      // Belum live: tunjuk nota di tempat yang sama, bukan lompat ke bawah
+      const note = document.getElementById('playNote');
+      document.querySelectorAll('[data-play]').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault(); note.hidden = false;
+      }));
+      if (/Android/i.test(navigator.userAgent)) note.hidden = false;
     }
 
-    // Skrol Mendatar Menggunakan Roda Tetikus (Mouse Wheel)
-    carousel.addEventListener('wheel', (e) => {
-      if (e.deltaY !== 0) {
-        e.preventDefault();
-        carousel.scrollLeft += e.deltaY;
-      }
-    }, { passive: false });
+    // Tab misi
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+    let current = 0;
+    function show(i, focus) {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => {
+        const on = k === current;
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+      document.getElementById('misiCount').textContent = (current + 1) + ' / ' + tabs.length;
+      const strip = tabs[current].parentElement, t = tabs[current];
+      strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      if (focus) tabs[current].focus();
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') show(current + 1, true);
+        if (e.key === 'ArrowLeft') show(current - 1, true);
+      });
+    });
+    document.getElementById('prevMisi').onclick = () => show(current - 1);
+    document.getElementById('nextMisi').onclick = () => show(current + 1);
+    show(0);
   </script>
 </body>
 </html>
