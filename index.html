@@ -117,17 +117,18 @@
           </p>
 
           <div class="flex flex-col sm:flex-row gap-3">
-            <a href="https://testflight.apple.com/join/DKSYmqKk" target="_blank" rel="noopener" class="bg-ink hover:bg-black text-white rounded-2xl px-5 py-3 flex items-center gap-3 transition">
+            <div aria-disabled="true" class="bg-ink/80 text-white rounded-2xl px-5 py-3 flex items-center gap-3 cursor-default">
               <i class="fa-brands fa-apple text-2xl"></i>
-              <span class="leading-tight"><span class="block text-xs text-white/70">Muat turun untuk</span><span class="font-semibold text-base">iPhone &amp; iPad</span></span>
-            </a>
+              <span class="leading-tight"><span class="block text-xs text-white/70">Akan datang di</span><span class="font-semibold text-base">App Store</span></span>
+              <span class="ml-auto sm:ml-2 text-[11px] font-bold uppercase tracking-wide bg-white/15 text-white px-2 py-1 rounded-full">Segera</span>
+            </div>
             <a data-play href="#android" class="play-btn bg-white border border-line hover:border-mangrove-500 rounded-2xl px-5 py-3 flex items-center gap-3 transition">
               <i class="fa-brands fa-google-play text-xl text-mangrove-700"></i>
               <span class="leading-tight"><span class="play-sub block text-xs text-muted">Akan datang di</span><span class="font-semibold text-base">Google Play</span></span>
               <span class="play-soon ml-auto sm:ml-2 text-[11px] font-bold uppercase tracking-wide bg-sand text-ink/70 px-2 py-1 rounded-full">Segera</span>
             </a>
           </div>
-          <p id="iosNote" class="text-sm text-muted -mt-3"><i class="fa-brands fa-apple mr-1"></i> iPhone: pasang app percuma <strong class="text-ink">TestFlight</strong> dahulu, kemudian tekan butang di atas.</p>
+          <p id="iosNote" class="text-sm text-muted -mt-3"><i class="fa-brands fa-apple mr-1"></i> iPhone &amp; iPad: versi 1.1.0 akan tiba di App Store tidak lama lagi.</p>
 
           <div id="playNote" hidden role="status" class="bg-sand rounded-2xl p-4 text-[15px] flex gap-3">
             <i class="fa-brands fa-android text-mangrove-700 text-xl mt-0.5"></i>
@@ -195,7 +196,7 @@
               <span class="w-10 h-10 shrink-0 rounded-full bg-mangrove-700 text-white font-bold flex items-center justify-center">2</span>
               <div class="space-y-1.5">
                 <h3 class="font-bold text-lg">Pasang aplikasi</h3>
-                <p class="text-muted">Android: cari <strong class="text-ink">KembARaPiai</strong> di Google Play (percuma). iPhone/iPad: melalui TestFlight buat masa ini.</p>
+                <p class="text-muted">Android: cari <strong class="text-ink">KembARaPiai</strong> di Google Play (percuma). iPhone/iPad: akan datang di App Store.</p>
               </div>
             </li>
             <li class="flex gap-4 py-5">
@@ -500,11 +501,10 @@
             </div>
           </details>
           <details class="group py-1">
-            <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-semibold text-lg">Cara pasang di iPhone / iPad?<i class="fa-solid fa-plus text-mangrove-700 group-open:rotate-45 transition-transform"></i></summary>
-            <ol class="pb-5 text-muted list-decimal pl-5 space-y-1.5">
-              <li>Muat turun aplikasi <strong class="text-ink">TestFlight</strong> daripada App Store (jika belum ada).</li>
-              <li>Tekan <a href="https://testflight.apple.com/join/DKSYmqKk" target="_blank" rel="noopener" class="font-semibold text-mangrove-700 underline underline-offset-2">Sertai TestFlight</a> untuk memasang KembARaPiai.</li>
-            </ol>
+            <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-semibold text-lg">Bila boleh muat turun di iPhone / iPad?<i class="fa-solid fa-plus text-mangrove-700 group-open:rotate-45 transition-transform"></i></summary>
+            <div class="pb-5 text-muted space-y-2">
+              <p>Versi terkini (1.1.0) untuk iPhone dan iPad sedang disediakan dan akan berada di <strong class="text-ink">App Store</strong> tidak lama lagi. Laman ini akan dikemas kini sebaik sahaja ia tersedia.</p>
+            </div>
           </details>
           <details class="group py-1">
             <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-semibold text-lg">Skrin hitam atau kamera tak keluar?<i class="fa-solid fa-plus text-mangrove-700 group-open:rotate-45 transition-transform"></i></summary>
